@@ -89,6 +89,9 @@ ol.road li:last-child { border-bottom: 0; }
 .tag.done { color: var(--blue); }
 .tag.next { color: var(--dim); }
 
+.contrib { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto 28px;
+  border-radius: 16px; border: 1px solid var(--line); }
+
 footer { border-top: 1px solid var(--line); padding: 34px 0 56px; color: var(--dim); font-size: 14px; }
 footer p { margin: 0 0 8px; }
 
@@ -108,6 +111,7 @@ footer p { margin: 0 0 8px; }
       <a href="#drivers">Drivers</a>
       <a href="#status">Status</a>
       <a href="#source">Source</a>
+      <a href="#contributors">Contributors</a>
     </nav>
     <button class="toggle" id="toggle" type="button" aria-label="Switch between dark and light">Light</button>
   </div>
@@ -193,6 +197,19 @@ footer p { margin: 0 0 8px; }
       <h2>Open source</h2>
       <p class="intro">All of it is on GitHub. Our own code is under the GPL 3.0; our changes to Cutefish keep its BSD licence, so they can go back to Cutefish.</p>
       <p><a href="https://github.com/UnwrittenOS-Project">github.com/UnwrittenOS-Project</a></p>
+    </div>
+  </section>
+  <section id="contributors">
+    <div class="wrap">
+      <h2>Contributors</h2>
+      <p class="intro">The people who write Unwritten OS.</p>
+      <img class="contrib" src="data:image/webp;base64,{{CONTRIB}}" width="1600" height="1600"
+           alt="The Unwritten OS W, cut out of a page written full of contributor names">
+      <div class="grid">
+        <div class="card"><h3>frs49</h3><p>Founder and developer</p></div>
+        <div class="card"><h3>Claude</h3><p>AI assistant (Anthropic)</p></div>
+        <div class="card"><h3>You?</h3><p>Testers, designers and translators are welcome.</p></div>
+      </div>
     </div>
   </section>
 </main>

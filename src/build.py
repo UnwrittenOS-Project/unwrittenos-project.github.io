@@ -20,7 +20,7 @@ def inline_svg(name, prefix):
 FILES = {"FAVICON_SVG": "favicon.svg", "FAVICON_PNG": "favicon-32.png",
          "APPLE_TOUCH": "apple-touch-icon.png", "VIDEO_DARK": "boot_dark.mp4",
          "VIDEO_LIGHT": "boot_light.mp4", "POSTER_DARK": "poster_dark.jpg",
-         "POSTER_LIGHT": "poster_light.jpg"}
+         "POSTER_LIGHT": "poster_light.jpg", "CONTRIB": "contributors.webp"}
 for key, name in FILES.items():
     html = html.replace("{{%s}}" % key, b64(name))
 html = html.replace("{{MARK_SVG}}", inline_svg("mark.svg", "nav-"))
