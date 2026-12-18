@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unwritten OS</title>
+<meta name="description" content="A light Debian 13 system for old and new computers.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,{{FAVICON_SVG}}">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,{{FAVICON_PNG}}">
+<link rel="apple-touch-icon" href="data:image/png;base64,{{APPLE_TOUCH}}">
+<script>
+  // The saved choice, else ?theme=, else dark: the boot animation's look.
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem("theme"); } catch (e) {}
+    var asked = new URLSearchParams(location.search).get("theme");
+    var theme = saved || asked;
+    if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+  })();
+</script>
+<style>
+:root {
+  --mono: "DejaVu Sans Mono", ui-monospace, Menlo, Consolas, monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", "Noto Sans", "DejaVu Sans", sans-serif;
+  --wide: 1040px;
+}
+[data-theme="dark"] {
+  --bg: #0b0b0d; --card: #131317; --line: #24242b; --text: #ececec; --dim: #9a9aa3;
+  --blue: #7aa2ff; --blue-deep: #2f5bd3; --chip: #1a1f33;
+}
+[data-theme="light"] {
+  --bg: #f3efe6; --card: #fbf8f1; --line: #ddd6c8; --text: #161616; --dim: #5f5a52;
+  --blue: #2f5bd3; --blue-deep: #2f5bd3; --chip: #e3e8f7;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); color: var(--text); }
+body { margin: 0; font: 17px/1.6 var(--sans); }
+a { color: var(--blue); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: var(--wide); margin: 0 auto; padding: 0 24px; }
+
+header { position: sticky; top: 0; z-index: 2; background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+header .wrap { display: flex; align-items: center; gap: 20px; height: 60px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none;
+  font: 700 18px var(--mono); }
+.brand svg { width: 30px; height: 30px; }
+nav { display: flex; gap: 18px; margin-left: auto; font-size: 15px; }
+nav a { color: var(--dim); text-decoration: none; }
+nav a:hover { color: var(--text); }
+.toggle { border: 1px solid var(--line); background: var(--card); color: var(--text); border-radius: 999px;
+  font: 600 13px var(--mono); padding: 6px 12px; cursor: pointer; }
+
+.hero { padding-top: 72px; padding-bottom: 40px; text-align: center; }
+.hero .mark svg { width: 132px; height: 132px; }
+.hero h1 { font: 700 clamp(40px, 7vw, 64px)/1.1 var(--mono); margin: 18px 0 10px; letter-spacing: -0.5px; }
+.hero h1 .cursor { color: var(--blue); animation: blink 1.06s steps(1) infinite; }
+.lead { font-size: 21px; color: var(--dim); margin: 0 auto 26px; max-width: 620px; }
+.status { display: inline-flex; align-items: center; gap: 8px; background: var(--chip); color: var(--text);
+  border-radius: 999px; padding: 6px 14px; font: 600 14px var(--mono); }
+.status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--blue); }
+@keyframes blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .hero h1 .cursor { animation: none; } }
+
+.boot { margin: 44px auto 0; max-width: 860px; border: 1px solid var(--line); border-radius: 16px;
+  overflow: hidden; background: var(--bg); }
+.boot video { display: block; width: 100%; height: auto; }
+.boot video[hidden] { display: none; }
+.caption { color: var(--dim); font-size: 14px; margin-top: 10px; text-align: center; }
+
+section { padding: 56px 0; border-top: 1px solid var(--line); }
+h2 { font: 700 28px/1.25 var(--mono); margin: 0 0 8px; }
+.intro { color: var(--dim); margin: 0 0 28px; max-width: 700px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+.card h3 { font: 700 18px var(--mono); margin: 0 0 6px; }
+.card p { margin: 0; color: var(--dim); }
+code { font: 0.92em var(--mono); background: var(--chip); padding: 1px 6px; border-radius: 6px; color: var(--text); }
+
+.why { font-size: 19px; max-width: 760px; }
+.why p { margin: 0 0 14px; }
+
+ol.road { list-style: none; padding: 0; margin: 0; max-width: 760px; }
+ol.road li { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 14px 0;
+  border-bottom: 1px dashed var(--line); }
+ol.road li:last-child { border-bottom: 0; }
+.tag { font: 700 13px var(--mono); padding: 3px 0; }
+.tag.done { color: var(--blue); }
+.tag.next { color: var(--dim); }
+
+footer { border-top: 1px solid var(--line); padding: 34px 0 56px; color: var(--dim); font-size: 14px; }
+footer p { margin: 0 0 8px; }
+
+@media (max-width: 640px) {
+  nav { display: none; }
+  .toggle { margin-left: auto; }
+  ol.road li { grid-template-columns: 1fr; gap: 2px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Unwritten OS, back to top">{{MARK_SVG}}Unwritten OS</a>
+    <nav aria-label="Sections">
+      <a href="#features">Features</a>
+      <a href="#drivers">Drivers</a>
+      <a href="#status">Status</a>
+      <a href="#source">Source</a>
+    </nav>
+    <button class="toggle" id="toggle" type="button" aria-label="Switch between dark and light">Light</button>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero wrap">
+    <div class="mark" aria-hidden="true">{{MARK_SVG_HERO}}</div>
+    <h1>Unwritten OS<span class="cursor" aria-hidden="true">&#9608;</span></h1>
+    <p class="lead">A light Debian 13 system for old and new computers.</p>
+    <span class="status">In development · no download yet</span>
+
+    <div class="boot">
+      <video id="boot-dark" autoplay muted loop playsinline preload="auto"
+             poster="data:image/jpeg;base64,{{POSTER_DARK}}"
+             aria-label="Boot animation: a cursor types Unwritten OS">
+        <source src="data:video/mp4;base64,{{VIDEO_DARK}}" type="video/mp4">
+      </video>
+      <video id="boot-light" muted loop playsinline preload="none" hidden
+             poster="data:image/jpeg;base64,{{POSTER_LIGHT}}"
+             aria-label="Boot animation: a cursor types Unwritten OS">
+        <source src="data:video/mp4;base64,{{VIDEO_LIGHT}}" type="video/mp4">
+      </video>
+    </div>
+    <p class="caption">The boot animation: a blank page, and a cursor that writes.</p>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>Light, and nothing more</h2>
+      <p class="intro">Built on Debian 13 (trixie), with only what a computer needs to run well, so an old one feels fast again and a new one stays out of your way.</p>
+      <div class="grid">
+        <div class="card"><h3>Debian 13 underneath</h3><p>Debian's stable base and its packages, with a small set installed by default.</p></div>
+        <div class="card"><h3>More from little memory</h3><p>Compressed swap in memory (zram), so computers with little RAM keep up.</p></div>
+        <div class="card"><h3>Battery and heat</h3><p>Power saving with TLP, and fan control for Apple laptops.</p></div>
+        <div class="card"><h3>English first, your languages after</h3><p>It starts in English. Add the languages and keyboard layouts you use, and switch between them with a shortcut you pick.</p></div>
+        <div class="card"><h3>A desktop based on Cutefish</h3><p>A Wayland desktop with liquid glass, from the Cutefish project, with our own fixes. Work in progress.</p></div>
+        <div class="card"><h3>Simple to install</h3><p>A live system you can try first, and an installer that puts it on your disk.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="drivers">
+    <div class="wrap">
+      <h2>Drivers when you need them</h2>
+      <p class="intro">One image for every computer, with no closed drivers inside it.</p>
+      <div class="grid">
+        <div class="card"><h3><code>unwritten-drivers</code></h3><p>Looks at your hardware and installs, from Debian's own non-free archive, only the drivers that computer needs.</p></div>
+        <div class="card"><h3>Broadcom Wi-Fi</h3><p>For the cards in Debian's list for the <code>wl</code> driver, such as those in many MacBooks.</p></div>
+        <div class="card"><h3>NVIDIA graphics</h3><p>The driver Debian's <code>nvidia-detect</code> picks for your card.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="wrap">
+      <h2>Why &ldquo;unwritten&rdquo;</h2>
+      <div class="why">
+        <p>A computer should start as a blank page: quick, quiet and ready, with nothing in the way of what you are about to do.</p>
+        <p>Unwritten OS keeps the system light and leaves the rest for you to write.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="status">
+    <div class="wrap">
+      <h2>Status</h2>
+      <p class="intro">Unwritten OS is in development. There is no image to download yet.</p>
+      <ol class="road">
+        <li><span class="tag done">DONE</span><span>Live image configuration: Debian 13, zram, TLP, fan control, the installer.</span></li>
+        <li><span class="tag done">DONE</span><span>Drivers on request: Broadcom Wi-Fi and NVIDIA from Debian.</span></li>
+        <li><span class="tag done">DONE</span><span>Desktop: several keyboard layouts, with the shortcut you choose to switch them.</span></li>
+        <li><span class="tag next">NEXT</span><span>The first build of the live image, and tests on real computers.</span></li>
+        <li><span class="tag next">NEXT</span><span>A keyboard settings page, and the desktop in the live image.</span></li>
+        <li><span class="tag next">NEXT</span><span>The boot animation at startup.</span></li>
+        <li><span class="tag next">LATER</span><span>A first test image.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="source">
+    <div class="wrap">
+      <h2>Open source</h2>
+      <p class="intro">All of it is on GitHub. Our own code is under the GPL 3.0; our changes to Cutefish keep its BSD licence, so they can go back to Cutefish.</p>
+      <p><a href="https://github.com/UnwrittenOS-Project">github.com/UnwrittenOS-Project</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Unwritten OS is not affiliated with or endorsed by the Cutefish project or the Debian project.</p>
+    <p>Debian is a registered trademark of Software in the Public Interest, Inc.</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var button = document.getElementById("toggle");
+    var dark = document.getElementById("boot-dark");
+    var light = document.getElementById("boot-light");
+    function show(theme) {
+      root.dataset.theme = theme;
+      button.textContent = theme === "dark" ? "Light" : "Dark";
+      var on = theme === "dark" ? dark : light, off = theme === "dark" ? light : dark;
+      off.pause(); off.hidden = true;
+      on.hidden = false; on.currentTime = 0;
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) on.play().catch(function () {});
+    }
+    button.addEventListener("click", function () {
+      var next = root.dataset.theme === "dark" ? "light" : "dark";
+      try { localStorage.setItem("theme", next); } catch (e) {}
+      show(next);
+    });
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { dark.removeAttribute("autoplay"); dark.pause(); }
+    show(root.dataset.theme);
+  })();
+</script>
+</body>
+</html>
